@@ -1,0 +1,11 @@
+footer {
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    width: 50%;
+    margin-left: 25%;
+    text-align: center;
+}
