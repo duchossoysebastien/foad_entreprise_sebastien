@@ -1,10 +1,14 @@
 <?php 
 include 'fonctions.php';
 require 'connexiondb.php'; 
+require 'routes.php';
 
-require __DIR__ . '/views/partials/header.php';
-?>
+$pageFiltre = filter_input(INPUT_GET, 'page' , FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+$page = $pageFiltre ?? 'home';
 
-<h1>Bienvenue dans l'application Entreprise</h1>
+if (!array_key_exists($page,$routes)) {
+    redirect('404.php');
+}
 
-<?php require __DIR__ . '/views/partials/footer.php';  ?>
+
+require $routes[$page];
