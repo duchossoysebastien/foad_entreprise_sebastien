@@ -1,43 +1,40 @@
-<?php 
+<h2>Liste des employés</h2>
 
-require PATH_PROJET . '/views/partials/header.php';
+<p><a href="index.php?page=list-employes">lister les employés</a></p>
 
-            if (count($employeArray) === 0 ) :
-                echo '<h3>Aucun employe !</h3>';
-                echo '<a href="'.  WEB_ROOT . '/employes/add-employes.php" role="button">Ajouter un employe</a>';
-                die();
-            endif;
-    ?>
-    <h1>Liste des employes</h1>
-    <a href="<?= WEB_ROOT . '/employes/add-employes.php' ?>" role="button">Ajouter un employe</a>
-    <table class="table table-hover">
-        <thead>
-            <tr>
-            <th>id</th>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
             <th>Nom</th>
-            <th>Prenom</th>
+            <th>Prénom</th>
             <th>Sexe</th>
             <th>Service</th>
-            <th>Date d'embauche</th>
+            <th>Date Embauche</th>
             <th>Salaire</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($employes as $employe) : ?>
+            <tr>
+                <td><?= htmlspecialchars($employe['id_employes']) ?></td>
+                <td><?= htmlspecialchars($employe['nom']) ?></td>
+                <td><?= htmlspecialchars($employe['prenom']) ?></td>
+                <td><?= htmlspecialchars($employe['sexe']) ?></td>
+                <td><?= htmlspecialchars($employe['service']) ?></td>
+                <td><?= htmlspecialchars($employe['date_embauche']) ?></td>
+                <td><?= htmlspecialchars($employe['salaire']) ?> €</td>
+                <td>
+    <a href="index.php?page=edit-employes&id=<?= $employe['id_employes'] ?>">Éditer</a> |
+    <a href="index.php?page=del-employes&id=<?= $employe['id_employes'] ?>"
+       onclick="return confirm('Confirmer la suppression ?')">
+        Supprimer
+    </a>
+</td>
+
             </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($employeArray as $employe) : ?>
-                <tr>
-                    <td><?= $employe['id_employes']; ?></td>
-                    <td><?= $employe['nom']; ?></td>
-                    <td><?= $employe['prenom']; ?></td>
-                    <td><?= $employe['sexe']; ?></td>
-                    <td><?= $employe['service']; ?></td>
-                    <td><?= $employe['date_embauche']; ?></td>
-                    <td><?= $employe['salaire']; ?></td>
-                    <td>
-                        <a href="<?= WEB_ROOT . '/employes/edit-employes.php?id=' . $employe['id_employes'] ?>" role="button">Edit</a> 
-                    <a href="<?= WEB_ROOT . '/employes/del-employes.php?id=' . $employe['id_employes'] ?>" role="button" onclick="return confirm('Etes vous certain de vouloir supprimer cet employe ?');">Supprimer</a>
-                </td>
-                </tr>
-            <?php endforeach ?>
-        </tbody>
-    </table>
-<?php require PATH_PROJET . '/views/partials/footer.php'; ?>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+

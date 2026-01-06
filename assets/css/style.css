@@ -9,3 +9,9 @@ nav {
     margin-left: 25%;
     text-align: center;
 }
+
+nav ul li a.active {
+    font-weight: bold;
+    color: #ff6600; /* couleur du lien actif */
+    text-decoration: underline;
+}

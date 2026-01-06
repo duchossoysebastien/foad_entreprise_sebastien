@@ -1,7 +1,6 @@
-</main>
 <footer>
-    <hr>
-    <p>2025 - Entreprise</p>
+    <p>&copy; 2026 Entreprise</p>
 </footer>
 </body>
 </html>
+

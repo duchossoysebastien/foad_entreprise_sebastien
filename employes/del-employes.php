@@ -1,15 +1,22 @@
 <?php
 require_once __DIR__ . '/../fonctions.php';
-require_once __DIR__ . '/../connexiondb.php';
 
-$idSuppemploye = $_GET['id'] ?? null;
-
-if (! is_numeric($idSuppemploye)  ) {
-    dd("Cet employe n'existe pas !!!");
+$id = $_GET['id'] ?? null;
+if (empty($id) || !ctype_digit($id)) {
+    echo "Employé invalide.";
+    exit;
 }
 
-$suppResultemploye =supprimerEmploye($pdo,$idSuppemploye);
-
-if ($suppResultemploye) {
-     redirect('/employes/list-employes.php');
+$employe = getEmploye($pdo, $id);
+if (!$employe) {
+    echo "Employé non trouvé.";
+    exit;
 }
+
+if (supprimerEmploye($pdo, $id)) {
+    redirect('/employes/list-employes.php');
+} else {
+    echo "Erreur lors de la suppression.";
+}
+
+include PATH_PROJET . '/views/employes/del-employes-view.php';

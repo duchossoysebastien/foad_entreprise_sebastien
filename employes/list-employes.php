@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . '/../fonctions.php';
-require_once __DIR__ . '/../connexiondb.php';
+if (!function_exists('getEmployes')) {
+    require_once __DIR__ . '/../fonctions.php';
+    require_once __DIR__ . '/../connexiondb.php';
+}
+$employes = getEmployes($pdo);
 
-$employeArray = listerEmployes($pdo);
-
-include PATH_PROJET . '/views/employes/list-employes-view.php';
+require_once __DIR__ . '/../views/employes/list-employes-view.php';
