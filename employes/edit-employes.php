@@ -1,6 +1,6 @@
 <?php
-include dirname(__DIR__) . '/fonctions.php';
-require dirname(__DIR__) . '/connexiondb.php'; 
+require_once __DIR__ . '/../fonctions.php';
+require_once __DIR__ . '/../connexiondb.php';
 
 $idEditemploye = $_GET['id'] ?? null;
 

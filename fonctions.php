@@ -3,7 +3,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 define("PATH_PROJET", __DIR__); 
-define("WEB_ROOT", "");  
+define("WEB_ROOT", "http://localhost/foad_entreprise_sebastien");  
 
 function dg($data)
 {
