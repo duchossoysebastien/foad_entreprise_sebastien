@@ -1,25 +1,8 @@
 <?php
-// Déterminer la page à inclure
-$page = $_GET['page'] ?? 'home';
 
-// Map des pages disponibles (CONTROLEURS)
 $routes = [
-    'home'          => 'views/home.php',
-    'list-employes' => 'employes/list-employes.php',
-    'add-employes'  => 'employes/add-employes.php',
-    'edit-employes' => 'employes/edit-employes.php',
-    'del-employes'  => 'employes/del-employes.php',
+    'home'   => __DIR__ . '/app/views/home.php',
+    'list-employe' => __DIR__ . '/app/views/employe/list-employe-view.php',
+    'edit-employe'   => __DIR__ . '/app/views/employe/edit-employe-view.php',
+    'add-employe' => __DIR__ . '/app/views/employe/add-employe-view.php',
 ];
-
-
-
-// Sécurité
-if (!isset($routes[$page])) {
-    $page = 'home';
-}
-
-// Layout
-require_once __DIR__ . '/views/partials/header.php';
-require_once __DIR__ . '/views/partials/nav.php';
-require_once __DIR__ . '/' . $routes[$page];
-require_once __DIR__ . '/views/partials/footer.php';

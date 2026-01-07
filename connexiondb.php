@@ -2,10 +2,10 @@
 require_once __DIR__ . '/config.php'; // chemin absolu
 
 // Paramètres de connexion à MySQL
-$host = '127.0.0.1';      // ou 'localhost'
+$host = 'db';      // ou 'localhost'
 $dbname = 'entreprise'; // remplace par le nom réel
 $user = 'root';            // utilisateur MySQL
-$pass = '';                // mot de passe MySQL (vide par défaut pour WAMP)
+$pass = 'root';                // mot de passe MySQL (vide par défaut pour WAMP)
 
 try {
     $pdo = new PDO(
